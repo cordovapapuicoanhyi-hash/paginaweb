@@ -251,9 +251,97 @@ footer a:hover{color:var(--gold-2)}
 .js [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
 .js [data-reveal].in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js [data-reveal]{opacity:1;transform:none}}
+
+.card .thumb{overflow:hidden}
+.pimg{width:78%;height:86%;filter:drop-shadow(0 14px 18px rgba(0,0,0,.45));transition:transform .35s var(--ease)}
+.card:hover .pimg{transform:translateY(-4px) scale(1.04)}
+.combo-img{width:100%;height:auto;aspect-ratio:9/5;border-radius:12px;background:radial-gradient(70% 90% at 50% 30%,rgba(201,162,75,.28),rgba(255,255,255,.02) 70%);margin-bottom:6px}
+.ref-note{font-size:.75rem;color:var(--muted);margin-top:8px}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="shine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".22" stop-color="#fff" stop-opacity=".38"/><stop offset=".34" stop-color="#fff" stop-opacity=".0"/><stop offset=".82" stop-color="#000" stop-opacity=".0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+<linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#8d8d95"/><stop offset=".35" stop-color="#f2f2f4"/><stop offset=".7" stop-color="#b9b9c0"/><stop offset="1" stop-color="#6e6e76"/></linearGradient>
+<radialGradient id="floor" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<symbol id="i-round" viewBox="0 0 200 220">
+ <ellipse cx="100" cy="206" rx="62" ry="9" fill="url(#floor)"/>
+ <path d="M86 30h28v34q0 10 15 17q21 10 21 34v80q0 10-10 10H60q-10 0-10-10v-80q0-24 21-34q15-7 15-17z" fill="var(--glass)"/>
+ <path d="M60 128h80v70H60z" fill="var(--liq,transparent)" opacity=".55"/>
+ <rect x="83" y="12" width="34" height="26" rx="4" fill="var(--cap)"/>
+ <rect x="62" y="122" width="76" height="52" rx="3" fill="var(--label)"/>
+ <rect x="62" y="130" width="76" height="8" fill="var(--band)"/>
+ <rect x="74" y="146" width="52" height="5" rx="2" fill="var(--band)" opacity=".7"/><rect x="82" y="156" width="36" height="4" rx="2" fill="var(--band)" opacity=".45"/>
+ <path d="M86 30h28v34q0 10 15 17q21 10 21 34v80q0 10-10 10H60q-10 0-10-10v-80q0-24 21-34q15-7 15-17z" fill="url(#shine)"/>
+</symbol>
+<symbol id="i-square" viewBox="0 0 200 220">
+ <ellipse cx="100" cy="206" rx="64" ry="9" fill="url(#floor)"/>
+ <path d="M88 34h24v26q0 8 10 10h22q10 0 10 10v114q0 10-10 10H56q-10 0-10-10V80q0-10 10-10h22q10-2 10-10z" fill="var(--glass)"/>
+ <path d="M48 96h104v100H48z" fill="var(--liq)" opacity=".85"/>
+ <rect x="85" y="14" width="30" height="26" rx="4" fill="var(--cap)"/>
+ <path d="M56 118l88-10v52l-88 10z" fill="var(--label)"/>
+ <path d="M60 128l80-9v7l-80 9z" fill="var(--band)"/>
+ <path d="M72 146l56-6v5l-56 6z" fill="var(--band)" opacity=".6"/>
+ <path d="M88 34h24v26q0 8 10 10h22q10 0 10 10v114q0 10-10 10H56q-10 0-10-10V80q0-10 10-10h22q10-2 10-10z" fill="url(#shine)"/>
+</symbol>
+<symbol id="i-wine" viewBox="0 0 200 220">
+ <ellipse cx="100" cy="206" rx="50" ry="8" fill="url(#floor)"/>
+ <path d="M90 14h20v58q0 16 14 26q10 8 10 22v76q0 10-10 10H76q-10 0-10-10v-76q0-14 10-22q14-10 14-26z" fill="var(--glass)"/>
+ <path d="M88 10h24v40H88z" fill="var(--cap)"/>
+ <rect x="70" y="128" width="60" height="50" rx="3" fill="var(--label)"/>
+ <rect x="78" y="138" width="44" height="6" rx="2" fill="var(--band)"/><rect x="84" y="150" width="32" height="4" rx="2" fill="var(--band)" opacity=".6"/>
+ <circle cx="100" cy="166" r="6" fill="none" stroke="var(--band)" stroke-width="2" opacity=".7"/>
+ <path d="M90 14h20v58q0 16 14 26q10 8 10 22v76q0 10-10 10H76q-10 0-10-10v-76q0-14 10-22q14-10 14-26z" fill="url(#shine)"/>
+</symbol>
+<symbol id="i-can" viewBox="0 0 60 110">
+ <rect x="4" y="8" width="52" height="96" rx="7" fill="var(--can)"/>
+ <ellipse cx="30" cy="9" rx="24" ry="5" fill="url(#metal)"/>
+ <rect x="4" y="40" width="52" height="30" fill="var(--canband)"/>
+ <rect x="14" y="50" width="32" height="5" rx="2" fill="var(--can)" opacity=".8"/>
+ <rect x="4" y="8" width="52" height="96" rx="7" fill="url(#shine)"/>
+</symbol>
+<symbol id="i-six" viewBox="0 0 200 220">
+ <ellipse cx="100" cy="206" rx="80" ry="9" fill="url(#floor)"/>
+ <g opacity=".75"><use href="#i-can" x="34" y="50" width="44" height="82"/><use href="#i-can" x="78" y="50" width="44" height="82"/><use href="#i-can" x="122" y="50" width="44" height="82"/></g>
+ <use href="#i-can" x="22" y="78" width="52" height="98"/><use href="#i-can" x="74" y="78" width="52" height="98"/><use href="#i-can" x="126" y="78" width="52" height="98"/>
+ <path d="M20 150h160v48q0 6-6 6H26q-6 0-6-6z" fill="var(--box)"/>
+ <rect x="20" y="150" width="160" height="10" fill="#000" opacity=".2"/>
+ <rect x="62" y="168" width="76" height="22" rx="4" fill="var(--canband)"/>
+ <text x="100" y="184" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="13" fill="var(--box)">6 PACK</text>
+</symbol>
+<symbol id="i-crate" viewBox="0 0 200 220">
+ <ellipse cx="100" cy="208" rx="90" ry="9" fill="url(#floor)"/>
+ <g fill="var(--glass)">
+  <rect x="36" y="38" width="14" height="50" rx="5"/><rect x="62" y="34" width="14" height="54" rx="5"/><rect x="88" y="38" width="14" height="50" rx="5"/><rect x="114" y="34" width="14" height="54" rx="5"/><rect x="140" y="38" width="14" height="50" rx="5"/>
+ </g>
+ <g fill="var(--cap)"><rect x="35" y="34" width="16" height="7" rx="2"/><rect x="61" y="30" width="16" height="7" rx="2"/><rect x="87" y="34" width="16" height="7" rx="2"/><rect x="113" y="30" width="16" height="7" rx="2"/><rect x="139" y="34" width="16" height="7" rx="2"/></g>
+ <path d="M14 78l20-14h150l-20 14z" fill="var(--box2)"/>
+ <path d="M164 78l20-14v116l-20 22z" fill="var(--box2)" opacity=".75"/>
+ <rect x="14" y="78" width="150" height="124" rx="4" fill="var(--box)"/>
+ <rect x="62" y="90" width="54" height="14" rx="7" fill="#000" opacity=".35"/>
+ <rect x="30" y="118" width="118" height="58" rx="5" fill="var(--canband)"/>
+ <text x="89" y="146" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="15" fill="var(--box)">CERVEZA</text>
+ <text x="89" y="166" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="700" font-size="11" fill="var(--box)">12 x 620 ml</text>
+</symbol>
+<symbol id="i-ice" viewBox="0 0 200 220">
+ <ellipse cx="100" cy="206" rx="66" ry="9" fill="url(#floor)"/>
+ <path d="M58 40h84l-6 10q22 30 22 80v60q0 12-12 12H54q-12 0-12-12v-60q0-50 22-80z" fill="#cfeaf7" opacity=".9"/>
+ <g fill="#ffffff" opacity=".85" stroke="#9fd3ea" stroke-width="2"><rect x="62" y="120" width="30" height="30" rx="5" transform="rotate(-10 77 135)"/><rect x="100" y="112" width="32" height="32" rx="5" transform="rotate(12 116 128)"/><rect x="74" y="156" width="30" height="30" rx="5" transform="rotate(6 89 171)"/><rect x="112" y="152" width="30" height="30" rx="5" transform="rotate(-8 127 167)"/><rect x="88" y="84" width="26" height="26" rx="5" transform="rotate(20 101 97)"/></g>
+ <rect x="56" y="30" width="88" height="14" rx="4" fill="#2b8fc0"/>
+ <rect x="70" y="58" width="60" height="18" rx="4" fill="#2b8fc0"/>
+ <text x="100" y="71" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="11" fill="#fff">HIELO 3 kg</text>
+ <path d="M58 40h84l-6 10q22 30 22 80v60q0 12-12 12H54q-12 0-12-12v-60q0-50 22-80z" fill="url(#shine)"/>
+</symbol>
+<symbol id="i-soda" viewBox="0 0 200 220">
+ <ellipse cx="100" cy="206" rx="46" ry="8" fill="url(#floor)"/>
+ <path d="M90 22h20v14q0 10 12 20q14 12 14 30v26q-6 8 0 16v52q-6 8 0 16v6q0 8-8 8H72q-8 0-8-8v-6q6-8 0-16v-52q6-8 0-16V86q0-18 14-30q12-10 12-20z" fill="#2a0f08"/>
+ <rect x="87" y="10" width="26" height="16" rx="3" fill="#c8102e"/>
+ <rect x="64" y="104" width="72" height="44" fill="#c8102e"/>
+ <path d="M72 128q28-16 56 0" stroke="#fff" stroke-width="4" fill="none"/>
+ <text x="100" y="122" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="14" fill="#fff">Cola</text>
+ <path d="M90 22h20v14q0 10 12 20q14 12 14 30v26q-6 8 0 16v52q-6 8 0 16v6q0 8-8 8H72q-8 0-8-8v-6q6-8 0-16v-52q6-8 0-16V86q0-18 14-30q12-10 12-20z" fill="url(#shine)"/>
+</symbol>
+</defs></svg>
 
 <!-- Verificación de edad (Ley 28681) -->
 <div class="age" id="age" role="dialog" aria-modal="true" aria-labelledby="age-title">
@@ -336,24 +424,25 @@ footer a:hover{color:var(--gold-2)}
       <button class="chip" data-f="extra">Hielo y extras</button>
     </div>
     <div class="grid" id="grid">
-      <article class="card" data-cat="pisco" data-name="Pisco Quebranta 700 ml" data-price="39.90"><div class="thumb c-pisco">🍇<span class="tag">Más vendido</span></div><div class="info"><h3>Pisco Quebranta</h3><p class="fmt">Botella 700 ml · Ica</p><p class="price">S/ 39.90</p></div><button class="add">+ Agregar</button></article>
-      <article class="card" data-cat="pisco" data-name="Pisco Acholado 700 ml" data-price="45.90"><div class="thumb c-pisco">🍇</div><div class="info"><h3>Pisco Acholado</h3><p class="fmt">Botella 700 ml · ideal para pisco sour</p><p class="price">S/ 45.90</p></div><button class="add">+ Agregar</button></article>
-      <article class="card" data-cat="pisco" data-name="Pisco Italia Mosto Verde 500 ml" data-price="69.90"><div class="thumb c-pisco">🍇<span class="tag">Premium</span></div><div class="info"><h3>Pisco Italia Mosto Verde</h3><p class="fmt">Botella 500 ml</p><p class="price">S/ 69.90</p></div><button class="add">+ Agregar</button></article>
-      <article class="card" data-cat="whisky" data-name="Whisky Escocés Etiqueta Roja 750 ml" data-price="59.90"><div class="thumb c-whisky">🥃</div><div class="info"><h3>Whisky escocés blend</h3><p class="fmt">Botella 750 ml</p><p class="price">S/ 59.90 <s>S/ 69.90</s></p></div><button class="add">+ Agregar</button></article>
-      <article class="card" data-cat="whisky" data-name="Whisky 12 años 750 ml" data-price="129.00"><div class="thumb c-whisky">🥃<span class="tag">12 años</span></div><div class="info"><h3>Whisky 12 años</h3><p class="fmt">Botella 750 ml</p><p class="price">S/ 129.00</p></div><button class="add">+ Agregar</button></article>
-      <article class="card" data-cat="ron" data-name="Ron Añejo 750 ml" data-price="34.90"><div class="thumb c-ron">🏝️</div><div class="info"><h3>Ron añejo</h3><p class="fmt">Botella 750 ml</p><p class="price">S/ 34.90</p></div><button class="add">+ Agregar</button></article>
-      <article class="card" data-cat="ron" data-name="Ron 7 años 750 ml" data-price="62.90"><div class="thumb c-ron">🏝️</div><div class="info"><h3>Ron 7 años</h3><p class="fmt">Botella 750 ml</p><p class="price">S/ 62.90</p></div><button class="add">+ Agregar</button></article>
-      <article class="card" data-cat="vodka" data-name="Vodka 750 ml" data-price="32.90"><div class="thumb c-vodka">🍸</div><div class="info"><h3>Vodka clásico</h3><p class="fmt">Botella 750 ml</p><p class="price">S/ 32.90</p></div><button class="add">+ Agregar</button></article>
-      <article class="card" data-cat="vodka" data-name="Gin London Dry 700 ml" data-price="79.90"><div class="thumb c-vodka">🍸<span class="tag">Nuevo</span></div><div class="info"><h3>Gin London Dry</h3><p class="fmt">Botella 700 ml</p><p class="price">S/ 79.90</p></div><button class="add">+ Agregar</button></article>
-      <article class="card" data-cat="vino" data-name="Vino Tinto Malbec 750 ml" data-price="42.90"><div class="thumb c-vino">🍷</div><div class="info"><h3>Vino tinto Malbec</h3><p class="fmt">Botella 750 ml · Argentina</p><p class="price">S/ 42.90</p></div><button class="add">+ Agregar</button></article>
-      <article class="card" data-cat="vino" data-name="Vino Borgoña Semiseco 750 ml" data-price="19.90"><div class="thumb c-vino">🍷</div><div class="info"><h3>Vino Borgoña semiseco</h3><p class="fmt">Botella 750 ml · Perú</p><p class="price">S/ 19.90</p></div><button class="add">+ Agregar</button></article>
-      <article class="card" data-cat="vino" data-name="Espumante Brut 750 ml" data-price="49.90"><div class="thumb c-vino">🍾</div><div class="info"><h3>Espumante Brut</h3><p class="fmt">Botella 750 ml</p><p class="price">S/ 49.90</p></div><button class="add">+ Agregar</button></article>
-      <article class="card" data-cat="cerveza" data-name="Six pack cerveza rubia 355 ml" data-price="24.90"><div class="thumb c-cerveza">🍺<span class="tag">Helada</span></div><div class="info"><h3>Six pack cerveza rubia</h3><p class="fmt">6 latas 355 ml</p><p class="price">S/ 24.90</p></div><button class="add">+ Agregar</button></article>
-      <article class="card" data-cat="cerveza" data-name="Caja cerveza 12 botellas 620 ml" data-price="69.90"><div class="thumb c-cerveza">🍻</div><div class="info"><h3>Caja de cerveza x12</h3><p class="fmt">12 botellas 620 ml</p><p class="price">S/ 69.90</p></div><button class="add">+ Agregar</button></article>
-      <article class="card" data-cat="extra" data-name="Bolsa de hielo 3 kg" data-price="6.00"><div class="thumb c-extra">🧊</div><div class="info"><h3>Bolsa de hielo</h3><p class="fmt">3 kg en cubos</p><p class="price">S/ 6.00</p></div><button class="add">+ Agregar</button></article>
-      <article class="card" data-cat="extra" data-name="Gaseosa cola 3 L" data-price="11.50"><div class="thumb c-extra">🥤</div><div class="info"><h3>Gaseosa cola</h3><p class="fmt">Botella 3 litros</p><p class="price">S/ 11.50</p></div><button class="add">+ Agregar</button></article>
+      <article class="card" data-cat="pisco" data-name="Pisco Quebranta 700 ml" data-price="39.90"><div class="thumb c-pisco"><svg class="pimg" viewBox="0 0 200 220" role="img" aria-label="Imagen referencial: Pisco Quebranta 700 ml" style="--glass:#d9e4dc;--liq:#eef4ea;--cap:#1b1b1b;--label:#f3ead3;--band:#7a1f22"><use href="#i-round"/></svg><span class="tag">Más vendido</span></div><div class="info"><h3>Pisco Quebranta</h3><p class="fmt">Botella 700 ml · Ica</p><p class="price">S/ 39.90</p></div><button class="add">+ Agregar</button></article>
+      <article class="card" data-cat="pisco" data-name="Pisco Acholado 700 ml" data-price="45.90"><div class="thumb c-pisco"><svg class="pimg" viewBox="0 0 200 220" role="img" aria-label="Imagen referencial: Pisco Acholado 700 ml" style="--glass:#dde6e0;--liq:#f1f2e4;--cap:#5a3a14;--label:#1f2d4a;--band:#d4b15c"><use href="#i-round"/></svg></div><div class="info"><h3>Pisco Acholado</h3><p class="fmt">Botella 700 ml · ideal para pisco sour</p><p class="price">S/ 45.90</p></div><button class="add">+ Agregar</button></article>
+      <article class="card" data-cat="pisco" data-name="Pisco Italia Mosto Verde 500 ml" data-price="69.90"><div class="thumb c-pisco"><svg class="pimg" viewBox="0 0 200 220" role="img" aria-label="Imagen referencial: Pisco Italia Mosto Verde 500 ml" style="--glass:#e2ebe5;--cap:#b08d3c;--label:#f6f1e3;--band:#2e5a3d"><use href="#i-wine"/></svg><span class="tag">Premium</span></div><div class="info"><h3>Pisco Italia Mosto Verde</h3><p class="fmt">Botella 500 ml</p><p class="price">S/ 69.90</p></div><button class="add">+ Agregar</button></article>
+      <article class="card" data-cat="whisky" data-name="Whisky Escocés Etiqueta Roja 750 ml" data-price="59.90"><div class="thumb c-whisky"><svg class="pimg" viewBox="0 0 200 220" role="img" aria-label="Imagen referencial: Whisky Escocés Etiqueta Roja 750 ml" style="--glass:#6b3a12;--liq:#9a5418;--cap:#2a2a2a;--label:#f1e6c8;--band:#b3121f"><use href="#i-square"/></svg></div><div class="info"><h3>Whisky escocés blend</h3><p class="fmt">Botella 750 ml</p><p class="price">S/ 59.90 <s>S/ 69.90</s></p></div><button class="add">+ Agregar</button></article>
+      <article class="card" data-cat="whisky" data-name="Whisky 12 años 750 ml" data-price="129.00"><div class="thumb c-whisky"><svg class="pimg" viewBox="0 0 200 220" role="img" aria-label="Imagen referencial: Whisky 12 años 750 ml" style="--glass:#4a2408;--liq:#7a3d10;--cap:#111;--label:#111;--band:#d6b25a"><use href="#i-square"/></svg><span class="tag">12 años</span></div><div class="info"><h3>Whisky 12 años</h3><p class="fmt">Botella 750 ml</p><p class="price">S/ 129.00</p></div><button class="add">+ Agregar</button></article>
+      <article class="card" data-cat="ron" data-name="Ron Añejo 750 ml" data-price="34.90"><div class="thumb c-ron"><svg class="pimg" viewBox="0 0 200 220" role="img" aria-label="Imagen referencial: Ron Añejo 750 ml" style="--glass:#5b2a0e;--liq:#8a4512;--cap:#c9a24b;--label:#f2e7cf;--band:#7b2412"><use href="#i-round"/></svg></div><div class="info"><h3>Ron añejo</h3><p class="fmt">Botella 750 ml</p><p class="price">S/ 34.90</p></div><button class="add">+ Agregar</button></article>
+      <article class="card" data-cat="ron" data-name="Ron 7 años 750 ml" data-price="62.90"><div class="thumb c-ron"><svg class="pimg" viewBox="0 0 200 220" role="img" aria-label="Imagen referencial: Ron 7 años 750 ml" style="--glass:#3d1a07;--liq:#6a2f0c;--cap:#111;--label:#141414;--band:#e2c06a"><use href="#i-round"/></svg></div><div class="info"><h3>Ron 7 años</h3><p class="fmt">Botella 750 ml</p><p class="price">S/ 62.90</p></div><button class="add">+ Agregar</button></article>
+      <article class="card" data-cat="vodka" data-name="Vodka 750 ml" data-price="32.90"><div class="thumb c-vodka"><svg class="pimg" viewBox="0 0 200 220" role="img" aria-label="Imagen referencial: Vodka 750 ml" style="--glass:#e7eef5;--liq:#f6f9fc;--cap:#c7c7cf;--label:#13294b;--band:#e9eef6"><use href="#i-round"/></svg></div><div class="info"><h3>Vodka clásico</h3><p class="fmt">Botella 750 ml</p><p class="price">S/ 32.90</p></div><button class="add">+ Agregar</button></article>
+      <article class="card" data-cat="vodka" data-name="Gin London Dry 700 ml" data-price="79.90"><div class="thumb c-vodka"><svg class="pimg" viewBox="0 0 200 220" role="img" aria-label="Imagen referencial: Gin London Dry 700 ml" style="--glass:#cfe3e8;--liq:#e8f3f5;--cap:#1d3c44;--label:#f4efe2;--band:#1d5c66"><use href="#i-square"/></svg><span class="tag">Nuevo</span></div><div class="info"><h3>Gin London Dry</h3><p class="fmt">Botella 700 ml</p><p class="price">S/ 79.90</p></div><button class="add">+ Agregar</button></article>
+      <article class="card" data-cat="vino" data-name="Vino Tinto Malbec 750 ml" data-price="42.90"><div class="thumb c-vino"><svg class="pimg" viewBox="0 0 200 220" role="img" aria-label="Imagen referencial: Vino Tinto Malbec 750 ml" style="--glass:#2c0a12;--cap:#5e0f1c;--label:#f4eedf;--band:#5e0f1c"><use href="#i-wine"/></svg></div><div class="info"><h3>Vino tinto Malbec</h3><p class="fmt">Botella 750 ml · Argentina</p><p class="price">S/ 42.90</p></div><button class="add">+ Agregar</button></article>
+      <article class="card" data-cat="vino" data-name="Vino Borgoña Semiseco 750 ml" data-price="19.90"><div class="thumb c-vino"><svg class="pimg" viewBox="0 0 200 220" role="img" aria-label="Imagen referencial: Vino Borgoña Semiseco 750 ml" style="--glass:#3a0b16;--cap:#c9a24b;--label:#7a1426;--band:#f4e3b0"><use href="#i-wine"/></svg></div><div class="info"><h3>Vino Borgoña semiseco</h3><p class="fmt">Botella 750 ml · Perú</p><p class="price">S/ 19.90</p></div><button class="add">+ Agregar</button></article>
+      <article class="card" data-cat="vino" data-name="Espumante Brut 750 ml" data-price="49.90"><div class="thumb c-vino"><svg class="pimg" viewBox="0 0 200 220" role="img" aria-label="Imagen referencial: Espumante Brut 750 ml" style="--glass:#1f3a26;--cap:#d8b24e;--label:#f6f1e1;--band:#1f3a26"><use href="#i-wine"/></svg></div><div class="info"><h3>Espumante Brut</h3><p class="fmt">Botella 750 ml</p><p class="price">S/ 49.90</p></div><button class="add">+ Agregar</button></article>
+      <article class="card" data-cat="cerveza" data-name="Six pack cerveza rubia 355 ml" data-price="24.90"><div class="thumb c-cerveza"><svg class="pimg" viewBox="0 0 200 220" role="img" aria-label="Imagen referencial: Six pack cerveza rubia 355 ml" style="--can:#d8a21c;--canband:#f7f1df;--box:#123d7a"><use href="#i-six"/></svg><span class="tag">Helada</span></div><div class="info"><h3>Six pack cerveza rubia</h3><p class="fmt">6 latas 355 ml</p><p class="price">S/ 24.90</p></div><button class="add">+ Agregar</button></article>
+      <article class="card" data-cat="cerveza" data-name="Caja cerveza 12 botellas 620 ml" data-price="69.90"><div class="thumb c-cerveza"><svg class="pimg" viewBox="0 0 200 220" role="img" aria-label="Imagen referencial: Caja cerveza 12 botellas 620 ml" style="--glass:#5b3006;--cap:#d9b44a;--box:#c8202f;--box2:#8f1520;--canband:#f6eedb"><use href="#i-crate"/></svg></div><div class="info"><h3>Caja de cerveza x12</h3><p class="fmt">12 botellas 620 ml</p><p class="price">S/ 69.90</p></div><button class="add">+ Agregar</button></article>
+      <article class="card" data-cat="extra" data-name="Bolsa de hielo 3 kg" data-price="6.00"><div class="thumb c-extra"><svg class="pimg" viewBox="0 0 200 220" role="img" aria-label="Imagen referencial: Bolsa de hielo 3 kg" style=""><use href="#i-ice"/></svg></div><div class="info"><h3>Bolsa de hielo</h3><p class="fmt">3 kg en cubos</p><p class="price">S/ 6.00</p></div><button class="add">+ Agregar</button></article>
+      <article class="card" data-cat="extra" data-name="Gaseosa cola 3 L" data-price="11.50"><div class="thumb c-extra"><svg class="pimg" viewBox="0 0 200 220" role="img" aria-label="Imagen referencial: Gaseosa cola 3 L" style=""><use href="#i-soda"/></svg></div><div class="info"><h3>Gaseosa cola</h3><p class="fmt">Botella 3 litros</p><p class="price">S/ 11.50</p></div><button class="add">+ Agregar</button></article>
     </div>
-    <p class="muted" style="margin-top:22px;font-size:.85rem">¿No ves tu marca favorita? Tenemos más de 250 productos. <a href="https://wa.me/51999999999?text=Hola%20La%20Reserva%2C%20%C2%BFtienen%20esta%20marca%3F" target="_blank" rel="noopener noreferrer" style="color:var(--gold-2);font-weight:700">Pregúntanos por WhatsApp →</a></p>
+    <p class="ref-note">Imágenes referenciales. La presentación puede variar según la marca disponible.</p>
+    <p class="muted" style="margin-top:14px;font-size:.85rem">¿No ves tu marca favorita? Tenemos más de 250 productos. <a href="https://wa.me/51999999999?text=Hola%20La%20Reserva%2C%20%C2%BFtienen%20esta%20marca%3F" target="_blank" rel="noopener noreferrer" style="color:var(--gold-2);font-weight:700">Pregúntanos por WhatsApp →</a></p>
   </div>
 </section>
 
@@ -367,20 +456,20 @@ footer a:hover{color:var(--gold-2)}
     </div>
     <div class="combo-grid">
       <div class="combo" data-reveal>
-        <h3>Combo Previa</h3>
+        <svg class="combo-img" viewBox="0 0 360 200" role="img" aria-label="Imagen referencial del combo"><svg x="190" y="40" width="150" height="165" viewBox="0 0 200 220" style=""><use href="#i-soda"/></svg><svg x="90" y="10" width="170" height="187" viewBox="0 0 200 220" style="--glass:#d9e4dc;--liq:#eef4ea;--cap:#1b1b1b;--label:#f3ead3;--band:#7a1f22"><use href="#i-round"/></svg><svg x="20" y="60" width="130" height="143" viewBox="0 0 200 220" style=""><use href="#i-ice"/></svg></svg><h3>Combo Previa</h3>
         <ul><li>1 Pisco Quebranta 700 ml</li><li>1 Gaseosa 3 L</li><li>1 Bolsa de hielo 3 kg</li></ul>
         <p class="price">S/ 59 <s>S/ 67.40</s></p>
         <button class="btn btn-line add-combo" data-name="Combo Previa" data-price="59">Agregar combo</button>
       </div>
       <div class="combo pop" data-reveal>
         <span class="pill">EL MÁS PEDIDO</span>
-        <h3>Combo Juntada</h3>
+        <svg class="combo-img" viewBox="0 0 360 200" role="img" aria-label="Imagen referencial del combo"><svg x="205" y="44" width="140" height="154" viewBox="0 0 200 220" style="--can:#d8a21c;--canband:#f7f1df;--box:#123d7a"><use href="#i-six"/></svg><svg x="10" y="40" width="140" height="154" viewBox="0 0 200 220" style=""><use href="#i-soda"/></svg><svg x="90" y="5" width="180" height="198" viewBox="0 0 200 220" style="--glass:#6b3a12;--liq:#9a5418;--cap:#2a2a2a;--label:#f1e6c8;--band:#b3121f"><use href="#i-square"/></svg></svg><h3>Combo Juntada</h3>
         <ul><li>1 Whisky escocés 750 ml</li><li>1 Six pack cerveza</li><li>2 Gaseosas 3 L</li><li>2 Bolsas de hielo</li></ul>
         <p class="price">S/ 119 <s>S/ 144.70</s></p>
         <button class="btn btn-gold add-combo" data-name="Combo Juntada" data-price="119">Agregar combo</button>
       </div>
       <div class="combo" data-reveal>
-        <h3>Combo Celebración</h3>
+        <svg class="combo-img" viewBox="0 0 360 200" role="img" aria-label="Imagen referencial del combo"><svg x="200" y="30" width="150" height="165" viewBox="0 0 200 220" style="--glass:#dde6e0;--liq:#f1f2e4;--cap:#5a3a14;--label:#1f2d4a;--band:#d4b15c"><use href="#i-round"/></svg><svg x="10" y="30" width="150" height="165" viewBox="0 0 200 220" style="--glass:#2c0a12;--cap:#5e0f1c;--label:#f4eedf;--band:#5e0f1c"><use href="#i-wine"/></svg><svg x="100" y="0" width="170" height="187" viewBox="0 0 200 220" style="--glass:#1f3a26;--cap:#d8b24e;--label:#f6f1e1;--band:#1f3a26"><use href="#i-wine"/></svg></svg><h3>Combo Celebración</h3>
         <ul><li>1 Espumante Brut</li><li>1 Vino Malbec</li><li>1 Pisco Acholado</li><li>Empaque de regalo</li></ul>
         <p class="price">S/ 129 <s>S/ 148.70</s></p>
         <button class="btn btn-line add-combo" data-name="Combo Celebración" data-price="129">Agregar combo</button>
